@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Escáner de Texto</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📄 Escáner de Texto</h1>
+        <p class="subtitle">Escanea texto usando la cámara de tu teléfono</p>
+        
+        <div class="scanner-container">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas" style="display: none;"></canvas>
+            
+            <div class="controls">
+                <button id="startCamera" class="btn primary">📷 Iniciar Cámara</button>
+                <button id="captureBtn" class="btn success" disabled>📸 Capturar y Escanear</button>
+                <button id="switchCamera" class="btn secondary" disabled>🔄 Cambiar Cámara</button>
+            </div>
+            
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Procesando texto...</p>
+            </div>
+        </div>
+        
+        <div class="result-container">
+            <h2>📝 Texto Escaneado:</h2>
+            <div id="result" class="result-box" contenteditable="false">
+                <p class="placeholder">Aquí aparecerá el texto escaneado...</p>
+            </div>
+            <div class="result-actions">
+                <button id="copyBtn" class="btn small" disabled>📋 Copiar</button>
+                <button id="clearBtn" class="btn small secondary">🗑️ Limpiar</button>
+            </div>
+        </div>
+        
+        <div class="info">
+            <p>💡 Haz clic en "Iniciar Cámara", luego en "Capturar" para escanear el texto.</p>
+        </div>
+    </div>
+    
+    <!-- Incluir Tesseract.js desde CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
